@@ -2,7 +2,7 @@ class Question {
     constructor(id, text, type, options, correctAnswer, points, difficulty) {
         this.id = id;
         this.text = text;
-        this.type = type; // radio, checkbox, select, text, drag
+        this.type = type;
         this.options = options;
         this.correctAnswer = correctAnswer;
         this.points = points;
@@ -109,15 +109,12 @@ if (loginForm) {
         const difficulty = document.getElementById('difficulty').value;
 
         if (name && group) {
-            // Запускаємо тест
             quiz.init(name, group, difficulty);
             
-            // Перемикаємо екрани
             document.getElementById('login-screen').classList.remove('active');
             quizScreen.classList.remove('hidden');
             quizScreen.classList.add('active');
             
-            // Показуємо перше питання
             renderQuestion();
         } else {
             alert('Заповніть ім\'я та групу!');
@@ -197,7 +194,6 @@ document.getElementById('next-btn').addEventListener('click', () => {
     let answer;
     let isCorrect = false;
 
-    // Зчитування відповіді
     if (q.type === 'radio') {
         const el = document.querySelector('input[name="answer"]:checked');
         if (el) answer = el.value;
@@ -209,7 +205,6 @@ document.getElementById('next-btn').addEventListener('click', () => {
     } else if (q.type === 'text' || q.type === 'debug') {
         answer = document.getElementById('text-answer').value.trim();
     } else if (q.type === 'drag') {
-        // Для drag & drop збираємо пари
         answer = {};
         document.querySelectorAll('.dropzone').forEach(z => {
             const item = z.querySelector('.draggable');
@@ -218,12 +213,10 @@ document.getElementById('next-btn').addEventListener('click', () => {
     }
 
     if (q.type === 'checkbox') {
-        // Перевірка масивів (чи збігаються вибрані з правильними)
-        if (answer && answer.length === q.correctAnswer.length && answer.every(v => q.correctAnswer.includes(v))) {
+            if (answer && answer.length === q.correctAnswer.length && answer.every(v => q.correctAnswer.includes(v))) {
             isCorrect = true;
         }
     } else if (q.type === 'drag') {
-        // Перевірка всіх зон
         let correctMatches = 0;
         let total = Object.keys(q.correctAnswer).length;
         for (let zone in answer) {
@@ -231,19 +224,17 @@ document.getElementById('next-btn').addEventListener('click', () => {
         }
         if (correctMatches === total) isCorrect = true;
     } else if (q.type === 'text' || q.type === 'debug') {
-        // Просте порівняння тексту (ігноруємо регістр)
         if (answer && answer.toLowerCase().replace(/\s/g,'') === q.correctAnswer.toLowerCase().replace(/\s/g,'')) {
             isCorrect = true;
         }
     } else {
-        // Звичайне порівняння (radio, select)
         if (answer === q.correctAnswer) isCorrect = true;
     }
 
     if (isCorrect) quiz.score += q.points;
     
     quiz.currentIndex++;
-    renderQuestion(); // Наступне питання або фініш
+    renderQuestion();
 });
 
 function finishQuiz() {
