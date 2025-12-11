@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №4 - Варіант 3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <div class="author-line">ТР-43 Касян Владислав</div>
+            <div class="variant-line">Варіант 3</div>
+        </div>
+        
+        <div class="header-center">
+            <h1>Функції в JavaScript: оголошення, виклик, параметри</h1>
+        </div>
+    </header>
+
+    <main>
+        <section id="login-screen" class="screen active">
+            <h2>Вхід до тестування</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">ПІБ Студента:</label>
+                    <input type="text" id="username" required minlength="3" placeholder="Введіть ваше ПІБ">
+                </div>
+                <div class="form-group">
+                    <label for="groupname">Група:</label>
+                    <input type="text" id="groupname" required placeholder="Наприклад, ТР-43">
+                </div>
+                <div class="form-group">
+                    <label for="difficulty">Рівень складності:</label>
+                    <select id="difficulty">
+                        <option value="easy">Початковий</option>
+                        <option value="medium">Середній</option>
+                        <option value="hard">Складний</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Розпочати тест</button>
+            </form>
+        </section>
+
+        <section id="quiz-screen" class="screen hidden">
+            <div class="quiz-header">
+                <span id="question-counter">Питання 1/10</span>
+            </div>
+            <div id="question-container">
+                </div>
+            <div class="controls">
+                <button id="next-btn" class="btn">Наступне питання</button>
+            </div>
+        </section>
+
+        <section id="result-screen" class="screen hidden">
+            <h2>Результати тестування</h2>
+            <p>Студент: <span id="res-name"></span></p>
+            <p>Ваш результат: <span id="score">0</span> балів</p>
+            <div id="result-details"></div>
+            <button id="restart-btn" class="btn">Пройти знову</button>
+        </section>
+    </main>
+
+    <footer>
+        <p id="footer-info">Очікування входу...</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
